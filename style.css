@@ -1,0 +1,478 @@
+/* Estilos generales */
+body {
+    margin: 0;
+    font-family: "Sansation", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  font-size: 20px;
+
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f7f9fa;
+    padding: 10px 20px;
+    position: relative;
+}
+
+.texto-destacado {
+  border: 2px solid #f9f9f9; /* color del borde */
+  border-radius: 20px;       /* esquinas redondeadas */
+  padding: 25px 30px;        /* espacio interno */
+  max-width: 800px;
+  margin: 30px auto;         /* centrado */
+  background-color: #fff;    /* fondo blanco */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* sombra leve */
+  text-align: center;
+  line-height: 1.8;
+}
+
+.slider-section {
+  position: relative;
+  padding: 40px 20px;
+  background: #f8f8f8;
+}
+
+.slider-container {
+  overflow: hidden;
+}
+
+.slider-track {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 20px;
+}
+
+.slider-item {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  min-width: 300px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.slider-item img {
+  width: 60px;
+  margin-bottom: 15px;
+}
+
+.slider-item h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #7AB800;
+}
+
+.slider-item p {
+  font-size: 14px;
+  color: #333;
+}
+
+button.prev,
+button.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #7AB800;
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+button.prev {
+  left: 10px;
+}
+
+button.next {
+  right: 10px;
+}
+
+/* CSS existente */
+.slider-item {
+  /* ... otras propiedades ... */
+  min-width: 300px; /* <--- Esta es la clave a anular */
+  flex-shrink: 0;
+  /* ... */
+}
+
+/* --- SOLUCIÓN: Media Query para dispositivos pequeños (ej. hasta 600px) --- */
+@media (max-width: 600px) {
+  .slider-section {
+    padding: 20px 0; /* Reducir el padding horizontal general */
+  }
+
+  .slider-item {
+    /* * Ocupa casi todo el ancho disponible para mostrar 1 ítem 
+     * (considerando el gap de 20px)
+     */
+    min-width: 85vw; /* Usa 'vw' (viewport width) para un ancho flexible */
+    max-width: 85vw; /* Asegura que no crezca más */
+    /* * Para que la tarjeta no choque con los bordes de la pantalla, 
+     * puedes añadir un padding a .slider-track
+     */
+  }
+
+  /* Ajustar la posición de los botones */
+  button.prev {
+    left: 5px;
+  }
+  
+  button.next {
+    right: 5px;
+  }
+}
+
+/* Logo */
+.logo img {
+    height: 200px; /* Ajusta el tamaño según tu logo */
+}
+
+/* Checkbox oculto para el toggle */
+.menu-toggle {
+    display: none;
+}
+
+/* Icono hamburguesa - Oculto por defecto (solo visible en móviles) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    width: 30px;
+    height: 25px;
+}
+.slogan1, p {
+  text-align: center;
+  max-width: 800px; /* ancho máximo opcional */
+  margin: 0 auto;   /* centra el bloque si tiene ancho limitado */
+}
+
+.hamburger span {
+    background-color: #000000;
+    height: 3px;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* Animación del icono al activar */
+.menu-toggle:checked + .hamburger span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.menu-toggle:checked + .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle:checked + .hamburger span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* Navegación - Visible horizontalmente por defecto (desktop) */
+.nav {
+    display: flex;
+}
+
+.nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav li {
+    margin: 0 15px;
+}
+
+.nav a {
+    color: #020202;
+    text-decoration: none;
+    padding: 10px;
+    transition: background-color 0.3s;
+}
+
+.nav a:hover {
+    background-color: #ffffff;
+}
+
+
+/*hero overlay*/
+
+.hero {
+  height: 100vh;
+  background-image: url('back.png'); /* tu imagen aquí */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(236, 230, 230, 0.3);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: clamp(28px, 5vw, 50px);
+  font-weight: 700;
+  text-align: center;
+  font-family: "Gantari", sans-serif;
+  color: #f3f3f3;
+}
+
+/*fin hero overlay*/
+
+.division img {
+  width: 100%;         /* Se adapta al ancho del contenedor */
+  max-width: 200px;    /* Tamaño máximo (ajustalo a gusto) */
+  height: auto;        /* Mantiene proporciones */
+  display: block;      /* Evita espacios extra debajo */
+  margin: 0 auto;      /* Centra horizontalmente */
+}
+
+/* --- SECCIÓN TARJETAS --- */
+.tarjetas-section {
+  display: grid;
+  gap: 24px;
+  padding: 40px 20px;
+  background-color: #f9f9f9; /* fondo oscuro como acasateva */
+}
+
+/* --- TARJETA INDIVIDUAL --- */
+.tarjeta {
+  background-color: #f9f9f9;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta .contenido {
+  padding: 20px;
+  text-align: center;
+}
+
+.tarjeta h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+.tarjeta p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+
+
+
+/* --- RESPONSIVE --- */
+@media (min-width: 768px) {
+  .tarjetas-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tarjetas-section {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding: 60px 80px;
+  }
+}
+
+
+/* Media query para pantallas pequeñas (móviles y tablets) */
+@media (max-width: 768px) {
+    /* Mostrar icono hamburguesa */
+    .hamburger {
+        display: flex;
+    }
+
+    .hero {
+  height: 50vh;
+  background-image: url('back.png'); /* tu imagen aquí */
+  background-size: cover;
+  background-position: top center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+    .timeline .iconos {
+    flex-direction: column;}
+
+    .slogan1, p {
+  text-align: center;
+  max-width: 800px; /* ancho máximo opcional */
+  margin: 0 auto;   /* centra el bloque si tiene ancho limitado */
+ 
+}
+
+.logo img {
+    height: 100px; /* Ajusta el tamaño según tu logo */
+}
+    /* Ocultar menú horizontal y prepararlo para toggle */
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #f3f3f3;
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.3s ease;
+        display: block; /* Cambia a block para el dropdown */
+        z-index: 1000
+    }
+
+    .nav ul {
+        display: block; /* Cambia a block para lista vertical */
+    }
+
+    .nav li {
+        margin: 0;
+        border-bottom: 1px solid #555;
+    }
+
+    .nav a {
+        display: block;
+        padding: 15px 20px;
+    }
+
+    /* Mostrar menú cuando el checkbox esté marcado */
+    .menu-toggle:checked ~ .nav {
+        transform: scaleY(1);
+    }
+}
+
+.ventajas {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #f9f9f9; /* podés ajustar según tu paleta */
+}
+
+.iconos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.iconos-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.iconos-block img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+
+.iconos-block p {
+  margin: 2px 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+.iconos-block:hover img {
+  transform: scale(1.1);
+}
+
+.iconos-block:hover {
+  transform: translateY(-5px);
+}
+
+/* 🔸 Responsive */
+@media (max-width: 900px) {
+  .iconos {
+    gap: 30px;
+  }
+
+  .iconos-block {
+    width: 130px;
+  }
+
+  .iconos-block img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .iconos-block p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .iconos {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .iconos-block {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .iconos-block img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .iconos-block p {
+    font-size: 0.9rem;
+  }
+}
+
+/* ==== Fade-up animation ==== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
